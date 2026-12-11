@@ -12,7 +12,7 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| TODO | TODO | Infra & Sweep Lead | TODO |
+| Phạm Trường Chinh | 2A202603426 | Infra & Sweep Lead | Host Colab T4 + ngrok, `sweep.py`, `prompts.py` (Zero-Trust), chạy Slot 2 sweep & Slot 4 stress, Mục 3 & 6 báo cáo |
 | Lý Thanh Lâm | 2A202603475 | Data & Probe Lead | `geometry.py`, `probe.py`, `converter.py`, bộ 13 ảnh BYOD + `gold.jsonl`, chạy Slot 1 probe, Mục 1–2 báo cáo |
 | TODO | TODO | Core Pipeline Lead | TODO |
 

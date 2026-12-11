@@ -1,7 +1,7 @@
 {
   "group_name": "NhomTenLaNhom",
   "members": [
-    {"name": "TODO", "student_id": "TODO", "role": "Infra & Sweep Lead"},
+    {"name": "Phạm Trường Chinh", "student_id": "2A202603426", "role": "Infra & Sweep Lead"},
     {"name": "Lý Thanh Lâm", "student_id": "2A202603475", "role": "Data & Probe Lead"},
     {"name": "TODO", "student_id": "TODO", "role": "Core Pipeline Lead"}
   ]

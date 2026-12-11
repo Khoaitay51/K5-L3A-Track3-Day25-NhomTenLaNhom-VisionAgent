@@ -11,7 +11,7 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
+| 1 | Phạm Trường Chinh | 2A202603426 | Infra & Sweep Lead | Host Colab T4 + ngrok, `sweep.py`, `prompts.py` (Zero-Trust), chạy Slot 2 sweep & Slot 4 stress, Mục 3 & 6 báo cáo |
 | 2 | Lý Thanh Lâm | 2A202603475 | Data & Probe Lead | `geometry.py`, `probe.py`, `converter.py`, bộ 13 ảnh BYOD + `gold.jsonl`, chạy Slot 1 probe, Mục 1–2 báo cáo |
 | 3 | TODO | TODO | Core Pipeline Lead | TODO |
 
@@ -24,6 +24,13 @@ Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bư
 INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 
 Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
+
+## PhamTruongChinh-2A202603426
+
+- Vai trò: Infra & Sweep Lead (Agent 1)
+- Phần đã làm (file / commit): Điều phối chia việc 3 agent (`docs/WORK_DIVISION_3_AGENTS.md`, `docs/AGENT_PROMPTS.md`, `scripts/dispatch_work.py`), host `Qwen/Qwen3-VL-4B-Instruct` trên Colab T4 + ngrok, hoàn thiện `src/lab25/sweep.py` (`find_sweet_spot`) và `src/lab25/prompts.py` (`DEFENDED_SYSTEM_PROMPT`), chạy Slot 2 `sweep` và Slot 4 `stress`, Mục 3 & 6 trong `submission/report.md`.
+- Điều đã hiểu được: Quan hệ đánh đổi giữa ngân sách `max_pixels`, số visual tokens, độ trễ và VRAM trên GPU T4 khi tìm sweet spot; cơ chế phòng thủ Zero-Trust tách dữ liệu ảnh khỏi chỉ thị hệ thống để giảm ASR trước prompt injection.
+- Khó khăn và cách xử lý: Cấu hình endpoint Colab T4 + ngrok ổn định cho cả 3 thành viên dùng chung qua VS Code, kiểm soát khoá tuần tự `submission/raw_traces.jsonl` để không gãy hash chain và tách biến bí mật vào `.env` không commit.
 
 ## LyThanhLam-2A202603475
 
