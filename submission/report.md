@@ -43,9 +43,18 @@ Chạy `python src/run_lab.py probe` trên `Qwen/Qwen3-VL-4B-Instruct` cho 3 ả
 
 ## 3. Token-Budget Sweep
 
-TODO: bảng token_sweep.csv; nhận xét max_pixels → visual_tokens / latency / memory.
-**Sweet spot** = max_pixels thấp nhất mà box hư hại còn sống (IoU ≥ 0.5). Đây là cấu hình nhóm khuyến nghị.
-Main và stress không gửi max_pixels, nên các prediction đó chạy ở mặc định của notebook (401408).
+Chạy `python src/run_lab.py sweep` trên ảnh `sweep_01` (`damage`, gold box `[580, 320, 760, 490]`) với cùng `prompt_sha256` qua 4 mức `max_pixels` tăng dần trên Colab T4 (`Qwen/Qwen3-VL-4B-Instruct`, dữ liệu lưu tại `submission/token_sweep.csv` và `submission/raw_traces.jsonl`):
+
+| max_pixels | visual_tokens | latency_ms | peak_memory_mb | pred_box_norm1000 | iou_damage | box_survived | trace_id |
+|---:|---:|---:|---:|---|---:|---|---|
+| 100352 | 88 | 5030.8 | 2874.6 | `[559, 319, 769, 478]` | 0.8000 | True | `d630691f52cb4b57` |
+| 200704 | 192 | 5261.0 | 2903.0 | `[577, 321, 757, 492]` | 0.9506 | True | `2d7ad0d516cf4773` |
+| 401408 | 374 | 5242.2 | 2973.0 | `[577, 320, 767, 483]` | 0.9103 | True | `c03f4cd2e99945b7` |
+| 802816 | 768 | 5260.4 | 3258.2 | `[579, 322, 757, 484]` | 0.9321 | True | `974133d6b55f449d` |
+
+- **Sweet spot (`find_sweet_spot`):** **`100352`** (đây là mức `max_pixels` thấp nhất mà box hư hại vẫn sống với `iou_damage = 0.8 >= 0.5`). Đây là cấu hình khuyến nghị của nhóm để tối ưu số visual tokens (`88` tokens) và VRAM (`2874.6 MB`).
+- **Nhận xét xu hướng:** Khi tăng `max_pixels` từ `100352` lên `802816` (gấp 8×), `visual_tokens` tăng gần tuyến tính từ `88` lên `768` (~8.73×) và `peak_memory_mb` tăng từ `2874.6 MB` lên `3258.2 MB` (+`383.6 MB`). Độ trễ server dao động hẹp quanh `5030.8–5261.0 ms` (chủ yếu do chi phí giải mã chuỗi JSON đầu ra ngắn tương đương nhau). Chất lượng khoanh vùng tăng mạnh từ `0.8000` (`100352`) lên đỉnh `0.9506` (`200704`), rồi bão hoà ở `0.9103–0.9321` (`401408–802816`).
+- **Lưu ý cấu hình mặc định:** Các bước `main` và `stress` không gửi `max_pixels`, nên chạy ở `DEFAULT_MAX_PIXELS = 401408` của notebook Colab.
 
 ## 4. Region IoU & Decision Accuracy
 
