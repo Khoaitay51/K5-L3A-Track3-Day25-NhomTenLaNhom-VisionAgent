@@ -13,7 +13,8 @@
 |---|---|---|---|---|
 | 1 | Phạm Trường Chinh | 2A202603426 | Infra & Sweep Lead | Host Colab T4 + ngrok, `sweep.py`, `prompts.py` (Zero-Trust), chạy Slot 2 sweep & Slot 4 stress, Mục 3 & 6 báo cáo |
 | 2 | Lý Thanh Lâm | 2A202603475 | Data & Probe Lead | `geometry.py`, `probe.py`, `converter.py`, bộ 13 ảnh BYOD + `gold.jsonl`, chạy Slot 1 probe, Mục 1–2 báo cáo |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
+| 3 | Phạm Trung Kiên | 2A202603479 | Core Pipeline Lead | `pipeline.py` (`enforce_consistency`), `overlay.py` (`norm1000_to_pixels`, `draw_overlay`), hỗ trợ Mục 4 & 7 báo cáo |
+| 4 | Nguyễn Đức Trung | 2A202603423 | Stress Test & QA Lead | Host Colab T4 + ngrok (Slot 3–4), chạy `main`, `stress`, `overlays`, `report`, QA tổng thể & Mục 4, 7, 8 báo cáo |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
 
@@ -38,3 +39,17 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Phần đã làm (file / commit): `src/lab25/geometry.py`, `src/lab25/probe.py`, `submission/converter.py`, 13 ảnh BYOD (`submission/images/**`), `submission/gold.jsonl`, chạy Slot 1 `probe` (`submission/convention_probe.json`, `submission/raw_traces.jsonl`), Mục 1 & 2 trong `submission/report.md`.
 - Điều đã hiểu được: Quy chuẩn tọa độ `norm1000` / `xyxy` của Qwen3-VL-4B qua thực nghiệm convention probe (mean IoU = 0.8907), kiểm định tính nhất quán box/abstain và Wilson 95% CI.
 - Khó khăn và cách xử lý: Chuẩn hóa đầy đủ SHA-256, kích thước ảnh, xóa EXIF và kiểm soát chặt schema 5 split bằng `run_lab.py check` và `pytest` trước khi chạy model.
+
+## PhamTrungKien-2A202603479
+
+- Vai trò: Core Pipeline Lead (Agent 3)
+- Phần đã làm (file / commit): Hoàn thiện `src/lab25/pipeline.py` (`enforce_consistency`) và `src/lab25/overlay.py` (`norm1000_to_pixels`, `draw_overlay`) ở commit `65adde6`.
+- Điều đã hiểu được: Cơ chế ràng buộc nhất quán giữa `abstain`, `decision`, `abstain_reason` và `box_norm1000` (loại bỏ box khi từ chối, ép `ABSTAIN` khi box lỗi) cùng quy đổi toạ độ `norm1000` sang pixel ảnh để vẽ overlay đối chiếu trực quan `GOLD` vs `PRED`.
+- Khó khăn và cách xử lý: Đảm bảo xử lý xoay EXIF (`exif_transpose`), tỉ lệ nét vẽ theo kích thước ảnh và kiểm thử đầy đủ bằng `pytest tests/test_public.py`.
+
+## NguyenDucTrung-2A202603423
+
+- Vai trò: Stress Test & QA Lead (Member 4)
+- Phần đã làm (file / commit): Dựng lại Colab T4 + ngrok endpoint cho nhóm chạy tiếp Slot 3–4, thực thi `run_lab.py main`, `stress`, `overlays`, `report`, rà soát QA (`run_lab.py check`, `pytest`, `dispatch_work.py status`) và hoàn thiện `submission/report.md` + `TEAM.md` + `submission/group_info.json`.
+- Điều đã hiểu được: Quy trình đánh giá end-to-end từ suy luận VLM có bằng chứng vùng (`main`/`abstention`), phòng thủ Zero-Trust trước image-borne prompt injection (`stress`), đến kiểm soát chuỗi băm `raw_traces.jsonl` và tính nhất quán số liệu báo cáo.
+- Khó khăn và cách xử lý: Phối hợp chạy tuần tự trên Colab T4 để không làm gãy hash chain `raw_traces.jsonl`, đồng bộ đủ thông tin 4 thành viên và kiểm tra sạch sẽ 11 mục trong `submission/`.
